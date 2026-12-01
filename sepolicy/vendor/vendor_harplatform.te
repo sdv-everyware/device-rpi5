@@ -1,3 +1,6 @@
 # The panel (HAR's UI process domain) serves the screen link to the dashboard bundle
 # (smarthome-app src/screen_binder.rs).
 typeattribute vendor_harplatform everyware_screen_server;
+
+# harry's looper tells the device's Power HAL of touches and of the time its frames take
+hal_client_domain(vendor_harplatform, hal_power)

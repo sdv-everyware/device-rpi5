@@ -20,6 +20,9 @@ import /vendor/etc/init/init.sdv_rpi5.rc
 # installed only with EVERYWARE_EXPERIMENTAL_BROWSER=true; init skips a missing import
 import /vendor/etc/init/everyware_browser.rc
 import /vendor/etc/init/bluetooth-service-default.rc
+# the services that come with the platform, one file each: the Power HAL (everyware/power).
+# A directory: init reads every file in it.
+import /vendor/etc/init/everyware
 
 on boot
     start console
