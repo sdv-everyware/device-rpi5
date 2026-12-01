@@ -52,8 +52,9 @@ gralloc user, and the panel drives KMS itself through minigbm's `libgbm`.
 
 What I left out of the RB3's list, and why: the Qualcomm parts (rmtfs, qrtr, pd-mapper,
 tqftpserv, dlkm_loader, bdaddr and ethaddr scripts), Linaro's debugfs and world-writable
-`sw_sync` block (nothing here uses it), the example power and thermal HALs, the AIDL audio HAL
-and the gralloc allocator (no client without the framework; harry plays through tinyalsa).
+`sw_sync` block (nothing here uses it), the example power stats and thermal HALs, the AIDL
+audio HAL and the gralloc allocator (no client without the framework; harry plays through
+tinyalsa). The Power HAL is the platform's, from `everyware.mk`.
 
 The kernel's options I checked (`IKCONFIG` of the image): 16 KiB pages, binder, erofs, f2fs
 with compression, fscrypt with the inline crypto fallback, dm-default-key, dm-verity, dm-user,
@@ -66,7 +67,7 @@ namespaces, bootconfig, `MODULE_SIG_FORCE`.
 | Part | From |
 |---|---|
 | SDV core, identity, service discovery on one device | `device/google/sdv`, as in `sdv_media_db845c.mk` |
-| House's bundles, browser service (experimental, with the flag), dnsproxyd, chrony | `vendor/sdv-everyware`, inherited as on the RB3 |
+| House's bundles, the Power HAL, browser service (experimental, with the flag), dnsproxyd, chrony | `vendor/sdv-everyware`, inherited as on the RB3 |
 | The panel | `com.everyware.smarthome` from `packages/services/display_safety/utils/smarthome-app` |
 | Copied from `device/rb3/sdv_media_db845c` | `sepolicy/system_ext/*` (same), `sepolicy/vendor/*.te` and `property_contexts` (same), `vintf/`, `ethernet/`, `net/net_bringup.sh` (without the modem start), `init.sdv_media.rc` (board imports changed), `init.sdv_media_rpi5.rc`, the cmdline keys |
 | From the reference | kernel, device trees, overlays (`device/brcm/rpi5-kernel`), Mesa (`external/mesa3d-rpi`), `boot/config.txt`, the USB gadget and device node rules, the MBR layout |
